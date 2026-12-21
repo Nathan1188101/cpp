@@ -1,6 +1,7 @@
 #include <iostream> 
 #include <vector>
-#include <unordered_map> 
+#include <unordered_map>
+#include <algorithm>  
 
 /*
     ok we need to group anagrams 
@@ -21,37 +22,40 @@
     WHAT DO WE NEED? 
     - hashmap 
 
+    INCORRECT FIRST SOLUTION
+    - tried using alphabet score, but realized different combos produce same score
+    - no good 
+
+    WHAT SHOULD THE KEY ACTUALLY BE? 
+    - what could keep more unique info in the key?
+    - length and letters 
+    - that's unique
+    - has to be the same length and contain the same letter 
+
+    so what if the key was just the letters in alphabetic order? would stay the same length, and contain all the letters
+    this sounds like it should be more unique/contain more info in the key than just an int...
+
 */
 
-std::string ALPHABET = "0abcdefghijklmnopqrstuvwxyz"; // use index as value of letter -> for key 
+// std::string ALPHABET = "0abcdefghijklmnopqrstuvwxyz";
 
 std::vector<std::vector<std::string>> groupAnagrams(std::vector<std::string>& strs) {
-        std::unordered_map<int, std::vector<std::string>> anagrams; 
+        std::unordered_map<std::string, std::vector<std::string>> anagrams; // key = 'abc' value = { anagrams }
         std::vector<std::vector<std::string>> output; 
 
-        // the key should be a score which is calculated based on the alphabet 
-        // so add the index of each letter together = score 
-        // should be the same for anagrams no matter the order of the letters 
         for (int i = 0; i < strs.size(); i++) {
-            int score = 0; 
-            for (char c : strs[i]) {
-                // get value of letter 
-                size_t pos = ALPHABET.find(c); // if not found returns std::string::npos 
-                score += pos;
-            }
 
-            //std::cout << "string " << strs[i] << " score: " << score << std::endl;   
-            anagrams[score].push_back(strs[i]); // if key doesn't exist yet, it will add it along with empty vector value pair (so don't need to check)
+            
+            std::string key = strs[i]; // sort function sorts in place, so make copy and then sort it, don't wanna lose the original
+            std::sort(key.begin(), key.end()); // sort to become key 
 
+            anagrams[key].push_back(strs[i]);
+            
         }
 
         for (auto& [score, anagram] : anagrams) {
-            //std::cout << "Score: " << score << std::endl;
+
             output.push_back(anagram); 
-            // for (auto& word : anagram)
-            //     //std::cout << " Anagram: " << word << std::endl; 
-            //     output.push_back(word); 
-            //std::cout << std::endl; 
         }
        
         return output;
@@ -59,21 +63,22 @@ std::vector<std::vector<std::string>> groupAnagrams(std::vector<std::string>& st
 
 int main() {
 
-    // std::vector<std::string> words = {"act","pots","tops","cat","stop","hat"};
-    std::vector<std::string> words = {"ac","d"};
+    std::vector<std::string> words = {"act","pots","tops","cat","stop","hat"};
+    // std::vector<std::string> words = {"ac","d"};
     
     std::vector<std::vector<std::string>> output = groupAnagrams(words);
 
     std::cout << "output: " << std::endl; 
     for (auto group : output) {
+        std::cout << " "; 
         for (auto word : group) 
             std::cout << word << " ";
         std::cout << std::endl; 
     }
 
     // debug
-    for (int i = 0; i < ALPHABET.size(); i++) {
-        std::cout << "index: " << i << " letter: " << ALPHABET[i] << std::endl; 
-    }
+    // for (int i = 0; i < ALPHABET.size(); i++) {
+    //     std::cout << "index: " << i << " letter: " << ALPHABET[i] << std::endl; 
+    // }
     
 }
