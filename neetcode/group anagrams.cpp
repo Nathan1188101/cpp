@@ -40,12 +40,12 @@
 // std::string ALPHABET = "0abcdefghijklmnopqrstuvwxyz";
 
 std::vector<std::vector<std::string>> groupAnagrams(std::vector<std::string>& strs) {
+    
         std::unordered_map<std::string, std::vector<std::string>> anagrams; // key = 'abc' value = { anagrams }
         std::vector<std::vector<std::string>> output; 
 
         for (int i = 0; i < strs.size(); i++) {
 
-            
             std::string key = strs[i]; // sort function sorts in place, so make copy and then sort it, don't wanna lose the original
             std::sort(key.begin(), key.end()); // sort to become key 
 
