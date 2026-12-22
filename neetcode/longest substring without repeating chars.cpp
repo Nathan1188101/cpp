@@ -22,20 +22,11 @@ int lengthOfLongestSubstring(std::string s) {
             while (s[left_ptr] != s[right_ptr]) {
                 seen.erase(s[left_ptr]); 
                 left_ptr++;  
-                if (left_ptr > s.size()) {
-                    break;                
-                }
             }
             left_ptr++; // step one past the repeated char we found on the left 
-            if (left_ptr == right_ptr) {
-                seen.clear(); 
-                seen.insert(s[i]); 
-            }
         }
     
-        if (!seen.count(s[i])) {    
-            seen.insert(s[i]);              
-        }   
+        seen.insert(s[i]);              
         right_ptr++;
     }
 
@@ -57,7 +48,7 @@ int main() {
     std::string s5 = "tmmzuxt";     // 5
     std::string s6 = "thequickbrownfoxjumpsoverthelazydogthequickbrownfoxjumpsovert"; // 17
     
-    int result = lengthOfLongestSubstring(s5); 
+    int result = lengthOfLongestSubstring(s6); 
 
     std::cout << "result: " << result << std::endl; 
 
