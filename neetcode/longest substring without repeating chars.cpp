@@ -4,67 +4,45 @@
 
 int lengthOfLongestSubstring(std::string s) {
 
-    std::unordered_map<std::string, int> map;
     std::unordered_set<char> seen;  
-
-    // slide the window, until we detect a char already in the window 
-    // keep inserting into unordered set until we encounter something we've already seen
-    // save into hashmap the substring -> count
-
-    int count = 0; 
-    std::string substring; 
-
-    for (char letter : s) {
-        //std::cout << letter << std::endl;  
-
-        if (seen.count(letter)) {
-            std::cout << "seen already: " << letter << std::endl; 
-            std::string temp; 
-
-            for (auto letter : seen) {
-                temp.push_back(letter); 
-            }
-            std::cout << "temp string: " << temp << std::endl; 
-        
-            map[temp] = count; 
-
-            // clear seen 
-            seen.clear(); 
-            count = 0; 
-
-        }
-
-        // always do this anyway I suppose? instead of in else block 
-        count++; 
-        seen.insert(letter);
-        std::cout << letter << " added" << std::endl; 
-      
-
-    }
-
-    // at this point we've exited the input string iteration 
-    // if we've gotten to the end of the string, without encoutnering a seen char and seen still has info in it, we should add it to the map
-    // we need to take what we have and push into hash map 
-    if (!seen.empty()) {
-        std::string temp; 
-        int count = 0; 
-
-        for (auto letter : seen) {
-            temp.push_back(letter); 
-            count++; 
-        }
-
-        map[temp] = count; 
-
-        seen.clear(); 
-    }
-
     int result = 0; 
-    for (auto& [substr, count] : map) {
-        std::cout << "substr: " << substr << " count: " << count << std::endl;
-        if (count > result)
-            result = count; 
+    int left_ptr = 0; 
+    int right_ptr = 0; 
+
+    // keep a running best 
+    int window = 0; // right_ptr - left_ptr 
+
+    for (int i = 0; i < s.size(); i++) {
+
+        if (seen.count(s[i])) {
+
+            if ((right_ptr - left_ptr) > window)
+                window = right_ptr - left_ptr; 
+
+            while (s[left_ptr] != s[right_ptr]) {
+                seen.erase(s[left_ptr]); 
+                left_ptr++;  
+                if (left_ptr > s.size()) {
+                    break;                
+                }
+            }
+            left_ptr++; // step one past the repeated char we found on the left 
+            if (left_ptr == right_ptr) {
+                seen.clear(); 
+                seen.insert(s[i]); 
+            }
+        }
+    
+        if (!seen.count(s[i])) {    
+            seen.insert(s[i]);              
+        }   
+        right_ptr++;
     }
+
+    if ((right_ptr - left_ptr) > window) {
+        window = right_ptr - left_ptr; 
+    }
+    result = window; 
 
     return result; 
 
@@ -76,8 +54,10 @@ int main() {
     std::string s2 = "abcabcbb";    // 3
     std::string s3 = "aab";         // 2
     std::string s4 = "dvdf";        // 3
+    std::string s5 = "tmmzuxt";     // 5
+    std::string s6 = "thequickbrownfoxjumpsoverthelazydogthequickbrownfoxjumpsovert"; // 17
     
-    int result = lengthOfLongestSubstring(s4); 
+    int result = lengthOfLongestSubstring(s5); 
 
     std::cout << "result: " << result << std::endl; 
 
