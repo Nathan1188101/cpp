@@ -7,6 +7,7 @@
 
 int characterReplacement(std::string s, int k) {
 
+    // max map could ever be is 26 characters held (so O(26) which we still consider linear time I believe)
     std::unordered_map<char, int> map; // contains info about what is currently in the window 
 
     int left_ptr = 0; 
@@ -33,7 +34,7 @@ int characterReplacement(std::string s, int k) {
                 left_ptr++;
             }
         }
-        
+
         if ((right_ptr - left_ptr) > result) {
             result = (right_ptr - left_ptr);
         }
