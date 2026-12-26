@@ -53,7 +53,7 @@ int better_singleNumber(std::vector<int>& nums) {
         a ^ (b ^ c) = (a ^ b) ^ c  
     */
 
-    int acc = 0; 
+    int acc = 0; // think of the acc basically doing => nums[0] ^ nums[1] ^ nums[2] ... ^ nums[n - 1]
 
     for (int num : nums) {
 
