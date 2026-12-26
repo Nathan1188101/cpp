@@ -32,18 +32,47 @@ int singleNumber(std::vector<int>& nums) {
 int better_singleNumber(std::vector<int>& nums) {
 
     // should use XOR operations for the solution
+    // XOR is like addition without the carry 
 
+    // the reason this works, is because with XOR on duplicates, they will always cancel out => 0 
+    // so all duplicate binary representations are going to cancel out, leaving behind the one binary
+    // representation that we are looking for. The one non-repeated number. 
+
+    // REMEMBER: 
+    /*
+        ORDER does NOT matter with XOR 
+
+        XOR is commuicative (order) and associative (grouping). 
+
+        meaning: 
+
+        a ^ b = b ^ a 
+
+        and 
+
+        a ^ (b ^ c) = (a ^ b) ^ c  
+    */
+
+    int acc = 0; 
+
+    for (int num : nums) {
+
+        acc = num ^ acc;  
+
+    }
+
+    return acc; 
 }
 
 int main() { 
 
-    int a = 0; 
+    int a = 5; 
+    std::vector<int> nums = {1, 2, 10, 4, 4, 1, 2};
 
     // understanding  
     std::cout << (a ^ a) << std::endl;      // a ^ a = 0      a num XORed with itself cancels out
 
-    std::cout << (a ^ 0) << std::endl;      // a ^ 0 = a.     a num XORed with itself leave the num unchanged 
+    std::cout << (a ^ 0) << std::endl;      // a ^ 0 = a.     a num XORed with 0 leave the num unchanged  
 
-    std::cout << 
-
+    std::cout << better_singleNumber(nums) << std::endl; 
 }
