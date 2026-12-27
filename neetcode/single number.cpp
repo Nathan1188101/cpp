@@ -2,7 +2,7 @@
 #include <unordered_map>
 #include <iostream> 
 
-// my solution 
+// my solution (not the intended solution)
 int singleNumber(std::vector<int>& nums) {
 
     int result = 0; 

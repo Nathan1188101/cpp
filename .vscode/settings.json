@@ -10,6 +10,9 @@
     }
   },
   "terminal.integrated.defaultProfile.windows": "MSYS2 UCRT64",
+  "terminal.integrated.automationProfile.windows": {
+    "path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+  },
     
     "files.associations": {
         "*.embeddedhtml": "html",
@@ -81,5 +84,5 @@
         "xtr1common": "cpp",
         "xutility": "cpp"
     },
-    "cmake.sourceDirectory": "/Users/nathansecord/Code/Random/cpp/graphics"
+    "cmake.sourceDirectory": "C:/Users/zopbo/Desktop/Code/cpp/graphics"
 }

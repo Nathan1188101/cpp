@@ -2,6 +2,7 @@
 #include <algorithm> 
 #include <cmath>
 #include <iostream> 
+#include <cstdint> // not all compilers include this or something, so add it anyway (32bit ints were underlined on my PC before adding it)
 
 uint32_t reverseBits(uint32_t n) {
 
