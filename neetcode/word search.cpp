@@ -21,6 +21,10 @@ bool dfs(std::vector<std::vector<char>>& board, const std::string& word, std::se
 
     path.insert({r, c}); 
 
+    // check all the neighbors, it stops at the first true.
+    // if nothing passes, then we'd end up returning false, then it goes back to the node that originally called dfs
+    // if there are no more options and everything has failed then moving onto the next iteration of the nested for loop we have going, starting and checking from a new position. 
+    // this is called short-circuiting 
     bool result = dfs(board, word, path, r + 1, c, i + 1) || 
                   dfs(board, word, path, r - 1, c, i + 1) || 
                   dfs(board, word, path, r, c + 1, i + 1) || 
@@ -37,6 +41,7 @@ bool exist(std::vector<std::vector<char>>& board, std::string word) {
     // insert -> path.insert({r, c}) 
     // erase  -> path.erase({r, c})
 
+    // ecah iteration is a clean slate starting position 
     for (int i = 0; i < board.size(); i++) {
 
         for (int j = 0; j < board[i].size(); j++) {
