@@ -2,42 +2,42 @@
 #include <algorithm> 
 
 int countSubstrings(std::string s) {
-    // int leftptr = ((s.size() - 1) / 2); 
-    // int rightptr = ((s.size() - 1) / 2); 
+
     int leftptr = 0; 
     int rightptr = 0; 
     int result = 0; 
 
     for (int i = 0; i < s.size(); i++) {
+
+        // could condense but I'll leave these here like this for now. 
         leftptr = i; 
         rightptr = i;
-        bool palindromic = true; 
-        while (palindromic) {
 
-            // start from center and move out? 
-            std::string sub = s.substr(leftptr, rightptr - leftptr + 1); 
-            std::string reverse = sub; 
-            std::reverse(reverse.begin(), reverse.end()); 
+        result += countPali(s, leftptr, rightptr); 
 
-            if (sub != reverse) {
-                palindromic = false; 
-                break; 
-            }
-                
+        leftptr = i; 
+        rightptr = i + 1; 
+        
+        result += countPali(s, leftptr, rightptr); 
 
-
-            result++; 
-            if (leftptr != 0) leftptr--; 
-            if (rightptr < s.size()) rightptr++; 
-
-            if (leftptr == 0 || rightptr == s.size()) {
-                break; 
-            }
-
-        }        
     }
 
     return result; 
+}
+
+// interviewers may not like the redundant/copy pasted code. So make a function since both times the while loop did the same thing
+// also could remove the pointer initializations and just pass them straight in (increases perforamnce a tad cause less steps)
+int countPali(std::string s, int leftptr, int rightptr) {
+    int result = 0; 
+
+    while (leftptr >= 0 && rightptr < s.size() && s[leftptr] == s[rightptr]) {
+
+        result++;
+        leftptr--; 
+        rightptr++;     
+
+    }
+    return result;
 }
 
 int main() {
