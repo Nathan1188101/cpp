@@ -53,7 +53,7 @@ std::vector<std::vector<std::string>> groupAnagrams(std::vector<std::string>& st
             
         }
 
-        for (auto& [score, anagram] : anagrams) {
+        for (auto& [key, anagram] : anagrams) {
 
             output.push_back(anagram); 
         }

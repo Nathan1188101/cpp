@@ -1,25 +1,17 @@
 #include <vector>
-
+#include <unordered_map> 
 
 std::vector<int> twoSum(std::vector<int>& nums, int target) {
 
     std::vector<int> result; 
+    std::unordered_map<int, int> seen; 
         
     for (int i = 0; i < nums.size(); i++) {
-        for (int j = 0; j < nums.size(); j++) {
-            if (nums[i] + nums[j] == target && i != j) {
-
-                if (i < j) {
-                    result.push_back(i);
-                    result.push_back(j);
-                    continue; 
-                }
-                result.push_back(j); 
-                result.push_back(i); 
-            }
-        }
+        int need = target - nums[i]; 
+        if (seen.count(need)) return {seen[need], i}; 
+        seen[nums[i]] = i; 
     }
-    return result; 
+    return {}; 
 }
 
 int main() {
