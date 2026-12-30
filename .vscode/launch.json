@@ -1,28 +1,36 @@
 {
+    // Cross-platform: lldb on macOS, MSYS2 gdb on Windows.
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Debug active C++ file (gdb)",
+            "name": "Debug active C++ file",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${fileDirname}\\build\\${fileBasenameNoExtension}.exe",
             "args": [],
             "stopAtEntry": false,
             "cwd": "${fileDirname}",
-            "environment": [
-                { "name": "PATH", "value": "C:\\msys64\\ucrt64\\bin;${env:PATH}" }
-            ],
             "externalConsole": false,
-            "MIMode": "gdb",
-            "miDebuggerPath": "C:\\msys64\\ucrt64\\bin\\gdb.exe",
-            "setupCommands": [
-                {
-                    "description": "Enable pretty-printing for gdb",
-                    "text": "-enable-pretty-printing",
-                    "ignoreFailures": true
-                }
-            ],
-            "preLaunchTask": "g++ build active file (debug)"
+            "preLaunchTask": "build active file (debug)",
+            "osx": {
+                "program": "${fileDirname}/build/${fileBasenameNoExtension}",
+                "environment": [],
+                "MIMode": "lldb"
+            },
+            "windows": {
+                "program": "${fileDirname}\\build\\${fileBasenameNoExtension}.exe",
+                "environment": [
+                    { "name": "PATH", "value": "C:\\msys64\\ucrt64\\bin;${env:PATH}" }
+                ],
+                "MIMode": "gdb",
+                "miDebuggerPath": "C:\\msys64\\ucrt64\\bin\\gdb.exe",
+                "setupCommands": [
+                    {
+                        "description": "Enable pretty-printing for gdb",
+                        "text": "-enable-pretty-printing",
+                        "ignoreFailures": true
+                    }
+                ]
+            }
         }
     ]
 }

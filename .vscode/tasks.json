@@ -1,18 +1,35 @@
 {
+    // Cross-platform: shared settings at the top level of each task,
+    // OS-specific bits in the "osx" / "windows" blocks (VS Code picks the
+    // block matching the current OS automatically).
     "version": "2.0.0",
     "tasks": [
         {
+            "label": "Create build dir",
+            "type": "shell",
+            "presentation": {
+                "reveal": "silent"
+            },
+            "problemMatcher": [],
+            "osx": {
+                "command": "mkdir",
+                "args": ["-p", "${fileDirname}/build"]
+            },
+            "windows": {
+                "command": "New-Item",
+                "args": ["-ItemType", "Directory", "-Force", "-Path", "${fileDirname}\\build"],
+                "options": {
+                    "shell": {
+                        "executable": "powershell.exe",
+                        "args": ["-NoProfile", "-Command"]
+                    }
+                }
+            }
+        },
+        {
+            "label": "build active file (debug)",
             "type": "cppbuild",
-            "label": "g++ build active file (debug)",
-            "command": "C:\\msys64\\ucrt64\\bin\\g++.exe",
-            "args": [
-                "-g",
-                "-O0",
-                "-std=c++20",
-                "${file}",
-                "-o",
-                "${fileDirname}\\build\\${fileBasenameNoExtension}.exe"
-            ],
+            "dependsOn": "Create build dir",
             "options": {
                 "cwd": "${fileDirname}"
             },
@@ -20,6 +37,30 @@
             "group": {
                 "kind": "build",
                 "isDefault": true
+            },
+            "osx": {
+                "command": "/usr/bin/clang++",
+                "args": [
+                    "-fcolor-diagnostics",
+                    "-fansi-escape-codes",
+                    "-g",
+                    "-O0",
+                    "-std=c++20",
+                    "${file}",
+                    "-o",
+                    "${fileDirname}/build/${fileBasenameNoExtension}"
+                ]
+            },
+            "windows": {
+                "command": "C:\\msys64\\ucrt64\\bin\\g++.exe",
+                "args": [
+                    "-g",
+                    "-O0",
+                    "-std=c++20",
+                    "${file}",
+                    "-o",
+                    "${fileDirname}\\build\\${fileBasenameNoExtension}.exe"
+                ]
             }
         }
     ]
